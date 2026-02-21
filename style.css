@@ -1,0 +1,1521 @@
+/* ===========================================
+   脳トレ ドリル - スタイルシート
+   高齢者が見やすく・押しやすいデザイン
+   =========================================== */
+
+/* --- リセットと基本設定 --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+  background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 40%, #fff9c4 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --- アプリコンテナ --- */
+#app {
+  width: 100%;
+  max-width: 700px;
+  position: relative;
+  margin: 0 auto;
+}
+
+/* --- 音量トグルボタン --- */
+.sound-toggle-container {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.btn-sound-toggle {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 8px 24px;
+  border: 4px solid #c8e6c9;
+  border-radius: 24px;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-sound-toggle:active {
+  transform: scale(0.95);
+  background: #f1f8e9;
+}
+
+/* --- 画面共通 --- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 40px;
+  animation: fadeIn 0.4s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- ヘッダー・フッター --- */
+.screen-header {
+  text-align: center;
+  padding: 20px 0 10px;
+}
+
+.screen-header h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #2e7d32;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+  line-height: 1.3;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #558b2f;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.screen-footer {
+  text-align: center;
+  padding: 16px 0 8px;
+}
+
+.screen-footer p {
+  font-size: 1.3rem;
+  color: #689f38;
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* ===========================================
+   ① トップ画面（モード選択）
+   =========================================== */
+
+.mode-section {
+  width: 100%;
+  text-align: center;
+}
+
+#mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.btn-mode {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 24px 28px;
+  border: 4px solid #c8e6c9;
+  border-radius: 24px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  text-align: left;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.btn-mode:hover {
+  border-color: #66bb6a;
+  background: #f1f8e9;
+  transform: scale(1.02);
+}
+
+.btn-mode:active {
+  transform: scale(0.97);
+  background: #c8e6c9;
+}
+
+.mode-emoji {
+  font-size: 3rem;
+  flex-shrink: 0;
+}
+
+.mode-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mode-name {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #2e7d32;
+}
+
+.mode-desc {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #666;
+}
+
+/* ===========================================
+   ② 開始画面（難易度選択）
+   =========================================== */
+
+.start-card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px 28px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  width: 100%;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.card-info {
+  font-size: 1.3rem;
+  color: #555;
+  font-weight: 700;
+}
+
+.card-info strong {
+  color: #1565c0;
+  font-size: 1.5rem;
+}
+
+.difficulty-section {
+  width: 100%;
+  text-align: center;
+}
+
+#difficulty-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn-difficulty {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 24px;
+  border: 4px solid #c8e6c9;
+  border-radius: 20px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  text-align: left;
+}
+
+.btn-difficulty:hover {
+  border-color: #81c784;
+  background: #f1f8e9;
+}
+
+.btn-difficulty:active {
+  transform: scale(0.97);
+}
+
+.btn-difficulty.selected {
+  border-color: #2e7d32;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+}
+
+.diff-emoji {
+  font-size: 2.2rem;
+  flex-shrink: 0;
+}
+
+.diff-name {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #2e7d32;
+  flex-shrink: 0;
+}
+
+.diff-desc {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #666;
+  margin-left: auto;
+}
+
+/* --- スタートボタン --- */
+.btn-start {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 22px 60px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #66bb6a, #43a047);
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 6px 16px rgba(46, 125, 50, 0.3);
+  min-height: 80px;
+  margin-top: 8px;
+}
+
+.btn-start:hover {
+  background: linear-gradient(180deg, #81c784, #66bb6a);
+  transform: scale(1.03);
+}
+
+.btn-start:active {
+  background: linear-gradient(180deg, #43a047, #2e7d32);
+  transform: scale(0.97);
+}
+
+/* --- もどるボタン --- */
+.btn-back {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  padding: 14px 32px;
+  border: 3px solid #9e9e9e;
+  border-radius: 18px;
+  background: white;
+  color: #616161;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-back:hover {
+  background: #f5f5f5;
+}
+
+.btn-back:active {
+  transform: scale(0.97);
+}
+
+/* ===========================================
+   ③ 共通クイズ部品
+   =========================================== */
+
+/* --- 上部バー --- */
+.quiz-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 0;
+  gap: 8px;
+}
+
+.top-bar-left,
+.top-bar-center,
+.top-bar-right {
+  display: flex;
+  align-items: center;
+}
+
+.progress-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #1565c0;
+  background: white;
+  border-radius: 14px;
+  padding: 8px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.timer-display {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #e65100;
+  background: white;
+  border-radius: 14px;
+  padding: 8px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.btn-abort {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  padding: 10px 18px;
+  border: 3px solid #e53935;
+  border-radius: 14px;
+  background: white;
+  color: #c62828;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-abort:hover {
+  background: #ffebee;
+}
+
+.btn-abort:active {
+  background: #ffcdd2;
+  transform: scale(0.97);
+}
+
+/* --- 進捗ステップ --- */
+.progress-steps {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.progress-step {
+  flex: 1;
+  height: 16px;
+  border-radius: 8px;
+  background: #e0e0e0;
+  transition: background 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.progress-step.completed {
+  background: linear-gradient(180deg, #66bb6a, #43a047);
+  box-shadow: 0 2px 4px rgba(46, 125, 50, 0.2);
+}
+
+.progress-step.current {
+  background: linear-gradient(180deg, #a5d6a7, #81c784);
+  box-shadow: 0 2px 4px rgba(46, 125, 50, 0.15);
+}
+
+/* --- スコアボード --- */
+.score-board {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.score-item {
+  background: white;
+  border-radius: 20px;
+  padding: 14px 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  min-width: 130px;
+}
+
+.score-label {
+  display: block;
+  font-size: 1.2rem;
+  color: #666;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #1b5e20;
+}
+
+.feedback-box {
+  width: 100%;
+  border-radius: 20px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.feedback-icon {
+  font-size: 3rem;
+  margin-bottom: 4px;
+}
+
+.feedback-text {
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1.5;
+}
+
+.feedback-box.correct {
+  background: #e8f5e9;
+  border: 4px solid #4caf50;
+  color: #2e7d32;
+}
+
+.feedback-box.wrong {
+  background: #ffebee;
+  border: 4px solid #e53935;
+  color: #c62828;
+}
+
+/* --- 次の問題ボタン --- */
+.btn-next {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 22px 48px;
+  border: none;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #66bb6a, #43a047);
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 6px 16px rgba(46, 125, 50, 0.3);
+  min-height: 80px;
+}
+
+.btn-next:hover {
+  background: linear-gradient(180deg, #81c784, #66bb6a);
+  transform: scale(1.03);
+}
+
+.btn-next:active {
+  background: linear-gradient(180deg, #43a047, #2e7d32);
+  transform: scale(0.97);
+}
+
+/* ===========================================
+   ③-a 計算ドリル固有
+   =========================================== */
+
+#question-area {
+  background: white;
+  border-radius: 28px;
+  padding: 32px 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+  width: 100%;
+  text-align: center;
+}
+
+#question-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.number {
+  font-size: 4.5rem;
+  font-weight: 900;
+  color: #1565c0;
+  min-width: 60px;
+  text-align: center;
+}
+
+.operator {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #f57f17;
+}
+
+#answer-area {
+  width: 100%;
+  text-align: center;
+}
+
+.instruction {
+  font-size: 1.5rem;
+  color: #555;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+#answer-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.btn-answer {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  padding: 24px 10px;
+  border: 4px solid #1565c0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #e3f2fd, #bbdefb);
+  color: #0d47a1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  min-height: 110px;
+}
+
+.btn-answer:hover {
+  background: linear-gradient(180deg, #bbdefb, #90caf9);
+  transform: scale(1.03);
+}
+
+.btn-answer:active {
+  background: linear-gradient(180deg, #90caf9, #64b5f6);
+  transform: scale(0.97);
+}
+
+.btn-answer:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-answer.highlight-correct {
+  background: linear-gradient(180deg, #a5d6a7, #66bb6a) !important;
+  border-color: #2e7d32 !important;
+  color: white !important;
+  animation: pulse 0.5s ease 2;
+}
+
+.btn-answer.highlight-wrong {
+  background: linear-gradient(180deg, #ffcc80, #ffa726) !important;
+  border-color: #e65100 !important;
+  color: white !important;
+  animation: shake 0.4s ease;
+}
+
+/* ===========================================
+   ③-b 記憶チャレンジ固有
+   =========================================== */
+
+/* --- 数字表示エリア --- */
+#mem-display-area {
+  background: white;
+  border-radius: 28px;
+  padding: 36px 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+  width: 100%;
+  text-align: center;
+  animation: fadeInUp 0.4s ease;
+}
+
+.mem-phase-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+/* --- 記憶アイテム表示 --- */
+#mem-display-items {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+
+.mem-display-item {
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: #6a1b9a;
+  background: white;
+  border: 4px solid #ce93d8;
+  border-radius: 20px;
+  padding: 16px 28px;
+  animation: pulse 1s ease infinite;
+}
+
+#mem-countdown {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #e65100;
+  margin-top: 12px;
+  padding: 10px 24px;
+  background: #fff3e0;
+  border-radius: 14px;
+  display: inline-block;
+}
+
+/* --- 選択肢エリア --- */
+#mem-choice-area {
+  width: 100%;
+  text-align: center;
+}
+
+.mem-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 460px;
+  margin: 0 auto 20px;
+}
+
+.btn-mem-choice {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 20px 14px;
+  border: 4px solid #7b1fa2;
+  border-radius: 20px;
+  background: white;
+  color: #4a148c;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  min-height: 76px;
+  word-break: keep-all;
+}
+
+.btn-mem-choice:hover {
+  background: #f3e5f5;
+  transform: scale(1.03);
+}
+
+.btn-mem-choice:active {
+  transform: scale(0.97);
+}
+
+.btn-mem-choice.selected {
+  border-width: 6px;
+  border-color: #4a148c;
+  background: #ede7f6;
+  box-shadow: 0 4px 12px rgba(106, 27, 154, 0.25);
+}
+
+.btn-mem-choice.highlight-correct {
+  border-color: #4caf50;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.btn-mem-choice.highlight-wrong {
+  border-color: #e53935;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.btn-mem-choice:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- 回答するボタン --- */
+.btn-mem-submit {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  padding: 18px 48px;
+  border: none;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #7b1fa2, #6a1b9a);
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 6px 16px rgba(106, 27, 154, 0.3);
+}
+
+.btn-mem-submit:hover {
+  background: linear-gradient(180deg, #6a1b9a, #4a148c);
+  transform: scale(1.03);
+}
+
+.btn-mem-submit:active {
+  transform: scale(0.97);
+}
+
+.btn-mem-submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ===========================================
+   ③-c 間違い探し固有
+   =========================================== */
+
+/* --- 問題文エリア --- */
+#odd-question-area {
+  background: white;
+  border-radius: 28px;
+  padding: 30px 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+  width: 100%;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.odd-question-text {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #333;
+  line-height: 1.4;
+}
+
+/* --- 選択スイッチエリア --- */
+#odd-choice-area {
+  width: 100%;
+  text-align: center;
+}
+
+.odd-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* 2列 */
+  gap: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.btn-odd-choice {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 24px 16px;
+  border: 4px solid #ffcc80;
+  /* オレンジ系 */
+  border-radius: 20px;
+  background: white;
+  color: #e65100;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 90px;
+  word-break: keep-all;
+  box-shadow: 0 4px 12px rgba(255, 167, 38, 0.15);
+}
+
+.btn-odd-choice:hover {
+  background: #fff3e0;
+  transform: scale(1.03);
+}
+
+.btn-odd-choice:active {
+  transform: scale(0.97);
+}
+
+.btn-odd-choice.highlight-correct {
+  border-color: #4caf50;
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.btn-odd-choice.highlight-wrong {
+  border-color: #e53935;
+  background: #ffebee;
+  color: #c62828;
+}
+
+.btn-odd-choice:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ===========================================
+   ④ 結果画面
+   =========================================== */
+
+#result-message-box {
+  background: white;
+  border-radius: 28px;
+  padding: 32px 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+  width: 100%;
+  text-align: center;
+  animation: fadeInUp 0.5s ease;
+}
+
+#result-message-icon {
+  font-size: 5rem;
+  margin-bottom: 8px;
+}
+
+#result-message-text {
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1.5;
+  color: #2e7d32;
+}
+
+.result-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.result-card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.result-card-label {
+  font-size: 1.2rem;
+  color: #666;
+  font-weight: 700;
+}
+
+.result-card-value {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #1565c0;
+}
+
+.result-card-unit {
+  font-size: 1.1rem;
+  color: #888;
+  font-weight: 700;
+}
+
+/* ===========================================
+   モーダルダイアログ
+   =========================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 28px;
+  padding: 36px 28px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeInUp 0.3s ease;
+}
+
+.modal-text {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 28px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.btn-modal {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  padding: 16px 32px;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+  min-height: 64px;
+}
+
+.btn-modal-cancel {
+  background: linear-gradient(180deg, #66bb6a, #43a047);
+  color: white;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.btn-modal-confirm {
+  background: linear-gradient(180deg, #ef5350, #c62828);
+  color: white;
+  box-shadow: 0 4px 12px rgba(198, 40, 40, 0.3);
+}
+
+.btn-modal:active {
+  transform: scale(0.97);
+}
+
+/* ===========================================
+   アニメーション
+   =========================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-8px);
+  }
+
+  40% {
+    transform: translateX(8px);
+  }
+
+  60% {
+    transform: translateX(-6px);
+  }
+
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+.confetti {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1000;
+  animation: confetti-fall 2s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(60vh) rotate(720deg) scale(0.3);
+  }
+}
+
+/* ===========================================
+   漢字問題（穴埋め・意味当て）
+   =========================================== */
+.kanji-fill-question-text {
+  font-size: 60px;
+  font-weight: bold;
+  letter-spacing: 12px;
+  color: #333;
+}
+
+.kanji-meaning-question-text {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #333;
+  background-color: #fce4ec;
+  /* 薄いピンク */
+  padding: 20px 30px;
+  border-radius: 12px;
+  border: 4px solid #f48fb1;
+  display: inline-block;
+  max-width: 90%;
+  line-height: 1.4;
+}
+
+/* 意味当て用：問題文（四字熟語） */
+.kanji-meaning-question-word {
+  font-size: 5rem;
+  font-weight: 900;
+  color: #1565c0;
+  letter-spacing: 0.1em;
+  padding: 20px 30px;
+  background-color: #e3f2fd;
+  border-radius: 16px;
+  border: 4px solid #90caf9;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* 意味当て用：選択肢レイアウト（縦並び） */
+.kanji-meaning-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 意味当て用：選択肢ボタン（文章表示用） */
+.btn-kanji-meaning-choice {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 16px 20px;
+  min-height: 80px;
+  background-color: white;
+  border: 4px solid #ddd;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: #333;
+  text-align: left;
+  /* 文章読みやすさのため左寄せ */
+  line-height: 1.4;
+}
+
+.btn-kanji-meaning-choice:active {
+  transform: scale(0.98);
+}
+
+.btn-kanji-meaning-choice.highlight-correct {
+  background-color: #dcedc8;
+  border-color: #7cb342;
+  color: #33691e;
+}
+
+.btn-kanji-meaning-choice.highlight-wrong {
+  background-color: #ffcdd2;
+  border-color: #e53935;
+  color: #b71c1c;
+}
+
+.kanji-fill-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.btn-kanji-fill-choice {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 16px;
+  min-height: 80px;
+  background-color: white;
+  border: 4px solid #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.btn-kanji-fill-choice:active {
+  transform: scale(0.96);
+}
+
+.btn-kanji-fill-choice.highlight-correct {
+  background-color: #dcedc8;
+  border-color: #7cb342;
+  color: #33691e;
+}
+
+.btn-kanji-fill-choice.highlight-wrong {
+  background-color: #ffcdd2;
+  border-color: #e53935;
+  color: #b71c1c;
+}
+
+/* ===========================================
+   ストループモード
+   =========================================== */
+#stroop-question-area {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#stroop-question-text {
+  font-size: 42px;
+  font-weight: bold;
+  border: 4px solid #4ca1af;
+  padding: 16px 32px;
+  border-radius: 16px;
+  display: inline-block;
+  background-color: #f7fbfc;
+  color: #333;
+}
+
+#stroop-word-display {
+  font-size: 5rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0 40px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stroop-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.btn-stroop-choice {
+  font-family: 'M PLUS Rounded 1c', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  padding: 16px;
+  min-height: 80px;
+  background-color: white;
+  border: 4px solid #ddd;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: #333;
+}
+
+.btn-stroop-choice:active {
+  transform: scale(0.96);
+}
+
+.btn-stroop-choice.highlight-correct {
+  background-color: #dcedc8;
+  border-color: #7cb342;
+  color: #33691e;
+}
+
+.btn-stroop-choice.highlight-wrong {
+  background-color: #ffcdd2;
+  border-color: #e53935;
+  color: #b71c1c;
+}
+
+/* ===========================================
+   レスポンシブ対応
+   =========================================== */
+
+@media (min-width: 768px) and (orientation: landscape) {
+  #answer-buttons {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 600px;
+  }
+
+  .btn-answer {
+    font-size: 2.4rem;
+    padding: 16px 10px;
+    min-height: 70px;
+  }
+}
+
+@media (max-width: 400px) {
+  .screen-header h1 {
+    font-size: 2rem;
+  }
+
+  .number {
+    font-size: 3.2rem;
+  }
+
+  .operator {
+    font-size: 2.5rem;
+  }
+
+  .btn-answer {
+    font-size: 2rem;
+    padding: 14px 8px;
+  }
+
+  .result-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .diff-name {
+    font-size: 1.4rem;
+  }
+
+  .mode-name {
+    font-size: 1.6rem;
+  }
+
+
+}
+
+/* ===========================================
+   タブレット・PC向け調整 (iPad対応)
+   =========================================== */
+@media (min-width: 768px) {
+  html {
+    font-size: 110%;
+  }
+
+  #app {
+    max-width: 800px;
+  }
+
+  .screen-header h1 {
+    font-size: 3.5rem;
+  }
+
+  /* モード選択ボタン */
+  .btn-mode {
+    padding: 32px 40px;
+    gap: 24px;
+    border-width: 6px;
+    border-radius: 32px;
+  }
+
+  .mode-emoji {
+    font-size: 4.5rem;
+  }
+
+  .mode-name {
+    font-size: 2.6rem;
+  }
+
+  .mode-desc {
+    font-size: 1.6rem;
+  }
+
+  /* 回答ボタン（計算ドリル） */
+  #answer-buttons {
+    gap: 24px;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3列にしてボタンを大きく */
+  }
+
+  .btn-answer {
+    font-size: 3rem;
+    padding: 32px 10px;
+    min-height: 110px;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+
+  /* 記憶チャレンジ */
+  #mem-display-items {
+    gap: 32px;
+  }
+
+  .mem-display-item {
+    font-size: 4.5rem;
+    padding: 32px 48px;
+    border-width: 6px;
+    border-radius: 30px;
+  }
+
+  .mem-choice-grid {
+    gap: 32px;
+    max-width: 720px;
+  }
+
+  .btn-mem-choice {
+    font-size: 3.2rem;
+    padding: 30px;
+    min-height: 130px;
+    border-width: 5px;
+    border-radius: 24px;
+  }
+
+  .btn-mem-submit,
+  .btn-next,
+  .btn-start,
+  .btn-difficulty {
+    padding: 24px 48px;
+    font-size: 2rem;
+  }
+
+  .result-cards {
+    gap: 32px;
+    margin: 40px 0;
+  }
+
+  .result-card {
+    padding: 40px 24px;
+  }
+
+  .result-card-value {
+    font-size: 5.5rem;
+  }
+
+  #result-message-box {
+    margin: 40px 0;
+  }
+
+  #result-message-icon {
+    font-size: 8rem;
+  }
+
+  #result-message-text {
+    font-size: 3.5rem;
+  }
+
+  /* 間違い探し */
+  .odd-question-text {
+    font-size: 3.2rem;
+  }
+
+  .odd-choice-grid {
+    gap: 32px;
+    max-width: 720px;
+  }
+
+  .btn-odd-choice {
+    font-size: 3.4rem;
+    padding: 36px;
+    min-height: 140px;
+    border-width: 6px;
+    border-radius: 26px;
+  }
+
+  /* ストループモード */
+  #stroop-word-display {
+    font-size: 8rem;
+    margin: 40px 0 60px;
+  }
+
+  .stroop-choice-grid {
+    gap: 40px;
+    max-width: 760px;
+  }
+
+  .btn-stroop-choice {
+    font-size: 3.8rem;
+    padding: 40px;
+    min-height: 150px;
+    border-radius: 30px;
+  }
+
+  /* 漢字問題（穴埋め・意味当て） */
+  .kanji-fill-question-text {
+    font-size: 80px;
+    letter-spacing: 20px;
+  }
+
+  .kanji-meaning-question-text {
+    font-size: 36px;
+  }
+
+  .btn-hint {
+    font-size: 1.6rem;
+    padding: 12px 30px;
+  }
+
+  .kanji-hint-text {
+    font-size: 2rem;
+    padding: 15px 30px;
+  }
+
+  .kanji-fill-choice-grid {
+    gap: 40px;
+    max-width: 760px;
+  }
+
+  .btn-kanji-fill-choice {
+    font-size: 3.8rem;
+    padding: 40px;
+    min-height: 150px;
+    border-width: 6px;
+    border-radius: 30px;
+  }
+
+  .btn-kanji-meaning-choice {
+    font-size: 2.6rem;
+    padding: 30px;
+    min-height: 130px;
+    border-width: 6px;
+    border-radius: 25px;
+  }
+
+
+}

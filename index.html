@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>🧠 脳トレ ドリル</title>
+  <meta name="description" content="認知症予防のための脳トレアプリ。計算ドリル・記憶チャレンジ・間違い探しの3つのモードで楽しくトレーニングできます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- ========================================
+         ① トップ画面（モード選択）
+         ======================================== -->
+    <div id="screen-top" class="screen">
+      <header class="screen-header">
+        <h1>🧠 脳トレ ドリル</h1>
+        <p class="subtitle">ゆっくり やってみましょう</p>
+        <div class="sound-toggle-container">
+          <button id="sound-toggle" class="btn-sound-toggle" type="button">🔈 音ON</button>
+        </div>
+      </header>
+
+      <div class="mode-section">
+        <p class="section-title">🎯 やりたい トレーニングを えらんでください</p>
+        <div id="mode-buttons">
+          <button class="btn-mode" data-mode="calc" type="button">
+            <span class="mode-emoji">🔢</span>
+            <div class="mode-info">
+              <span class="mode-name">計算ドリル</span>
+              <span class="mode-desc">たしざんの もんだい</span>
+            </div>
+          </button>
+          <button class="btn-mode" data-mode="memory" type="button">
+            <span class="mode-emoji">🧠</span>
+            <div class="mode-info">
+              <span class="mode-name">記憶チャレンジ</span>
+              <span class="mode-desc">すうじを おぼえる もんだい</span>
+            </div>
+          </button>
+          <button class="btn-mode" data-mode="odd_one" type="button">
+            <span class="mode-emoji">🤔</span>
+            <div class="mode-info">
+              <span class="mode-name">間違い探し</span>
+              <span class="mode-desc">なかまはずれを さがす もんだい</span>
+            </div>
+          </button>
+          <button class="btn-mode" data-mode="stroop" type="button">
+            <span class="mode-emoji">🎨</span>
+            <div class="mode-info">
+              <span class="mode-name">色の名前</span>
+              <span class="mode-desc">もじの いろを あてる</span>
+            </div>
+          </button>
+          <button class="btn-mode" data-mode="kanji_menu" type="button">
+            <span class="mode-emoji">🖋️</span>
+            <div class="mode-info">
+              <span class="mode-name">漢字問題</span>
+              <span class="mode-desc">かんじを ならう もんだい</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+           ② 開始画面（難易度選択）
+           ======================================== -->
+    <div id="screen-start" class="screen hidden">
+      <header class="screen-header">
+        <h1 id="start-title">🔢 計算ドリル</h1>
+        <p id="start-subtitle" class="subtitle">たしざんの もんだい</p>
+      </header>
+
+      <div class="start-card">
+        <p class="card-title">🎯 もんだいすう</p>
+        <p class="card-info">ぜんぶで <strong>10もん</strong> です</p>
+      </div>
+
+      <div class="difficulty-section">
+        <p class="section-title">📊 むずかしさを えらんでください</p>
+        <div id="difficulty-buttons">
+          <!-- JavaScriptで動的に生成 -->
+        </div>
+      </div>
+
+      <button id="start-button" class="btn-start" type="button">
+        はじめる ▶
+      </button>
+
+      <button id="back-to-top" class="btn-back" type="button">
+        ◀ もどる
+      </button>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+           ③ 問題画面（計算ドリル）
+           ======================================== -->
+    <div id="screen-quiz" class="screen hidden">
+
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="calc-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <span id="calc-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <button id="calc-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="calc-progress-steps" class="progress-steps">
+        <!-- JSで10個のステップを生成 -->
+      </div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="calc-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <div id="question-area">
+        <div id="question-text">
+          <span id="num1" class="number">?</span>
+          <span class="operator">＋</span>
+          <span id="num2" class="number">?</span>
+          <span class="operator">＝</span>
+          <span class="operator">？</span>
+        </div>
+      </div>
+
+      <div id="calc-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="calc-feedback-icon" class="feedback-icon"></div>
+        <div id="calc-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <div id="answer-area">
+        <p class="instruction">こたえを えらんでください</p>
+        <div id="answer-buttons"></div>
+      </div>
+
+      <div id="calc-next-area" class="hidden">
+        <button id="calc-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         ② 開始画面（難易度選択・モード共通）
+         ======================================== -->
+    <div id="screen-start" class="screen hidden">
+      <header class="screen-header">
+        <h1 id="start-title">🔢 計算ドリル</h1>
+        <p id="start-subtitle" class="subtitle">たしざんの もんだい</p>
+      </header>
+
+      <div class="start-card">
+        <p class="card-title">🎯 もんだいすう</p>
+        <p class="card-info">ぜんぶで <strong>10もん</strong> です</p>
+      </div>
+
+      <div class="difficulty-section">
+        <p class="section-title">📊 むずかしさを えらんでください</p>
+        <div id="difficulty-buttons">
+          <!-- JavaScriptで動的に生成 -->
+        </div>
+      </div>
+
+      <button id="start-button" class="btn-start" type="button">
+        はじめる ▶
+      </button>
+
+      <button id="back-to-top" class="btn-back" type="button">
+        ◀ もどる
+      </button>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         ③-a 問題画面（計算ドリル）
+         ======================================== -->
+    <div id="screen-quiz" class="screen hidden">
+
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="calc-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <span id="calc-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <button id="calc-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="calc-progress-steps" class="progress-steps">
+        <!-- JSで10個のステップを生成 -->
+      </div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="calc-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <div id="question-area">
+        <div id="question-text">
+          <span id="num1" class="number">?</span>
+          <span class="operator">＋</span>
+          <span id="num2" class="number">?</span>
+          <span class="operator">＝</span>
+          <span class="operator">？</span>
+        </div>
+      </div>
+
+      <div id="calc-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="calc-feedback-icon" class="feedback-icon"></div>
+        <div id="calc-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <div id="answer-area">
+        <p class="instruction">こたえを えらんでください</p>
+        <div id="answer-buttons"></div>
+      </div>
+
+      <div id="calc-next-area" class="hidden">
+        <button id="calc-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         ③-b 問題画面（記憶チャレンジ）
+         ======================================== -->
+    <div id="screen-memory" class="screen hidden">
+
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="mem-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <span id="mem-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <button id="mem-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="mem-progress-steps" class="progress-steps">
+        <!-- JSで10個のステップを生成 -->
+      </div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="mem-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- 記憶フェーズ：アイテムを表示 -->
+      <div id="mem-display-area">
+        <p class="mem-phase-title">🔍 おぼえてください</p>
+        <div id="mem-display-items"></div>
+        <div id="mem-countdown">あと 3びょう</div>
+      </div>
+
+      <!-- 選択フェーズ：選択肢から選ぶ -->
+      <div id="mem-choice-area" class="hidden">
+        <p id="mem-choice-instruction" class="mem-phase-title"></p>
+        <div id="mem-choice-buttons" class="mem-choice-grid"></div>
+        <div id="mem-submit-area" class="hidden">
+          <button id="mem-submit-button" class="btn-mem-submit" type="button" disabled>回答する ▶</button>
+        </div>
+      </div>
+
+      <!-- フィードバック -->
+      <div id="mem-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="mem-feedback-icon" class="feedback-icon"></div>
+        <div id="mem-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <!-- 次の問題ボタン -->
+      <div id="mem-next-area" class="hidden">
+        <button id="mem-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         ③-c 問題画面（間違い探し）
+         ======================================== -->
+    <div id="screen-oddone" class="screen hidden">
+
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="odd-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <span id="odd-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <button id="odd-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="odd-progress-steps" class="progress-steps">
+        <!-- JSで10個のステップを生成 -->
+      </div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="odd-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- 問題文 -->
+      <div id="odd-question-area">
+        <p id="odd-question-text" class="odd-question-text"></p>
+      </div>
+
+      <!-- 4択ボタン -->
+      <div id="odd-choice-area">
+        <div id="odd-choice-buttons" class="odd-choice-grid"></div>
+      </div>
+
+      <!-- フィードバック -->
+      <div id="odd-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="odd-feedback-icon" class="feedback-icon"></div>
+        <div id="odd-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <!-- 次の問題ボタン -->
+      <div id="odd-next-area" class="hidden">
+        <button id="odd-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         ③-d ストループ
+         ======================================== -->
+    <div id="screen-stroop" class="screen hidden">
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="stroop-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <span id="stroop-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <button id="stroop-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="stroop-progress-steps" class="progress-steps">
+        <!-- JSでステップ生成 -->
+      </div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="stroop-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- 問題文 -->
+      <div id="stroop-question-area">
+        <p id="stroop-question-text" class="stroop-question-text">この色は何色？</p>
+        <div id="stroop-word-display">文字</div>
+      </div>
+
+      <!-- 4択ボタン -->
+      <div id="stroop-choice-area">
+        <div id="stroop-choice-buttons" class="stroop-choice-grid"></div>
+      </div>
+
+      <!-- フィードバック -->
+      <div id="stroop-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="stroop-feedback-icon" class="feedback-icon"></div>
+        <div id="stroop-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <!-- 次の問題ボタン -->
+      <div id="stroop-next-area" class="hidden">
+        <button id="stroop-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================
+         ④ 結果画面（共通）
+         ======================================== -->
+    <div id="screen-result" class="screen hidden">
+      <header class="screen-header">
+        <h1>📋 けっか はっぴょう</h1>
+        <p id="result-mode-label" class="subtitle"></p>
+      </header>
+
+      <div id="result-message-box">
+        <div id="result-message-icon"></div>
+        <div id="result-message-text"></div>
+      </div>
+
+      <div class="result-cards">
+        <div class="result-card">
+          <span class="result-card-label">せいかい</span>
+          <span id="result-correct" class="result-card-value">0</span>
+          <span class="result-card-unit">/ 10 もん</span>
+        </div>
+
+      </div>
+
+      <button id="retry-button" class="btn-start" type="button">
+        🔄 もういちど やる
+      </button>
+
+      <footer class="screen-footer">
+        <p>🌸 おつかれさまでした 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         ⑤ 漢字問題メニュー
+         ======================================== -->
+    <div id="screen-kanji-menu" class="screen hidden">
+      <header class="screen-header">
+        <h1 id="kanji-menu-title">🖋️ 漢字問題</h1>
+        <p class="subtitle">むずかしさを えらんでから、もんだいを おしてね</p>
+      </header>
+
+      <div class="start-card" style="margin-top: 20px;">
+        <p class="card-title">🎯 もんだいすう</p>
+        <p class="card-info">ぜんぶで <strong>10もん</strong> です</p>
+      </div>
+
+      <div class="difficulty-section">
+        <p class="section-title">📊 むずかしさを えらんでください</p>
+        <div class="difficulty-selector" style="margin-top: 10px;">
+          <button id="kanji-difficulty-easy" class="btn-difficulty" type="button">かんたん</button>
+          <button id="kanji-difficulty-normal" class="btn-difficulty selected" type="button">ふつう</button>
+          <button id="kanji-difficulty-hard" class="btn-difficulty" type="button">むずかしい</button>
+        </div>
+      </div>
+
+      <!-- モード選択 -->
+      <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 20px; align-items: center;">
+        <button id="btn-kanji-fill" class="btn-start" type="button"
+          style="width: 100%; max-width: 400px; font-size: 2rem;">1. 穴埋め で はじめる ▶</button>
+        <button id="btn-kanji-advanced" class="btn-start" type="button"
+          style="width: 100%; max-width: 400px; font-size: 2rem;">2. 意味→熟語 で はじめる ▶</button>
+        <button id="btn-kanji-meaning" class="btn-start" type="button"
+          style="width: 100%; max-width: 400px; font-size: 2rem;">3. 意味当て で はじめる ▶</button>
+      </div>
+
+      <button id="kanji-menu-back-button" class="btn-back" type="button" style="margin-top: 30px;">
+        ◀ もどる
+      </button>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         ⑥ 漢字問題 - 穴埋め
+         ======================================== -->
+    <div id="screen-kanji-fill" class="screen hidden">
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="kanji-fill-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <!-- タイマーは今回必須ではないが表示だけ残すか、非表示にする。統一感のため残す -->
+          <span id="kanji-fill-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <!-- 戻るボタン（メニューへ） -->
+          <button id="kanji-fill-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="kanji-fill-progress-steps" class="progress-steps"></div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="kanji-fill-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- 問題文（四字熟語） -->
+      <div id="kanji-fill-question-area" style="text-align: center; margin: 40px 0;">
+        <p style="font-size: 1.5rem; color: #555; margin-bottom: 10px;">四字熟語を完成させよう</p>
+        <div id="kanji-fill-question-text" class="kanji-fill-question-text">一石□鳥</div>
+
+        <!-- ヒントエリア -->
+        <div id="kanji-hint-area" class="kanji-hint-area hidden">
+          <button id="kanji-hint-button" class="btn-hint" type="button">💡 ヒント</button>
+          <div id="kanji-hint-text" class="kanji-hint-text"></div>
+        </div>
+      </div>
+
+      <!-- 4択ボタン -->
+      <div id="kanji-fill-choice-area">
+        <div id="kanji-fill-choice-buttons" class="kanji-fill-choice-grid"></div>
+      </div>
+
+      <!-- フィードバック -->
+      <div id="kanji-fill-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="kanji-fill-feedback-icon" class="feedback-icon"></div>
+        <div id="kanji-fill-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <!-- 次の問題ボタン -->
+      <div id="kanji-fill-next-area" class="hidden">
+        <button id="kanji-fill-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         ⑦ 漢字問題 - 意味当て
+         ======================================== -->
+    <div id="screen-kanji-meaning" class="screen hidden">
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="kanji-meaning-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <!-- タイマーは統一感のため残す -->
+          <span id="kanji-meaning-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <!-- 戻るボタン（メニューへ） -->
+          <button id="kanji-meaning-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="kanji-meaning-progress-steps" class="progress-steps"></div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="kanji-meaning-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- 問題文（四字熟語） -->
+      <div id="kanji-meaning-question-area" style="text-align: center; margin: 40px 0;">
+        <p style="font-size: 1.5rem; color: #555; margin-bottom: 20px;">この四字熟語の正しい意味を選ぼう</p>
+        <div id="kanji-meaning-question-text" class="kanji-meaning-question-word">四字熟語が表示されます</div>
+      </div>
+
+      <!-- 意味の選択肢ボタン -->
+      <div id="kanji-meaning-choice-area">
+        <div id="kanji-meaning-choice-buttons" class="kanji-meaning-choice-list"></div>
+      </div>
+
+      <!-- フィードバック -->
+      <div id="kanji-meaning-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="kanji-meaning-feedback-icon" class="feedback-icon"></div>
+        <div id="kanji-meaning-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <!-- 次の問題ボタン -->
+      <div id="kanji-meaning-next-area" class="hidden">
+        <button id="kanji-meaning-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         ⑧ 漢字問題 - 意味→熟語（強化版）
+         ======================================== -->
+    <div id="screen-kanji-meaning-advanced" class="screen hidden">
+      <div class="quiz-top-bar">
+        <div class="top-bar-left">
+          <span id="kanji-meaning-advanced-progress-text" class="progress-text">1 / 10</span>
+        </div>
+        <div class="top-bar-center">
+          <!-- タイマーは統一感のため残す -->
+          <span id="kanji-meaning-advanced-timer-display" class="timer-display">⏱ 0:00</span>
+        </div>
+        <div class="top-bar-right">
+          <!-- 戻るボタン（メニューへ） -->
+          <button id="kanji-meaning-advanced-abort-button" class="btn-abort" type="button">✕ 中断</button>
+        </div>
+      </div>
+
+      <div id="kanji-meaning-advanced-progress-steps" class="progress-steps"></div>
+
+      <div class="score-board">
+        <div class="score-item">
+          <span class="score-label">せいかい</span>
+          <span id="kanji-meaning-advanced-correct-count" class="score-value">0</span>
+        </div>
+      </div>
+
+      <!-- 問題文（意味） -->
+      <div id="kanji-meaning-advanced-question-area" style="text-align: center; margin: 40px 0;">
+        <p style="font-size: 1.5rem; color: #555; margin-bottom: 20px;">意味に合う四字熟語を選ぼう</p>
+        <div id="kanji-meaning-advanced-question-text" class="kanji-meaning-question-text">意味が表示されます</div>
+      </div>
+
+      <!-- 4択ボタン -->
+      <div id="kanji-meaning-advanced-choice-area">
+        <div id="kanji-meaning-advanced-choice-buttons" class="kanji-fill-choice-grid"></div>
+      </div>
+
+      <!-- フィードバック -->
+      <div id="kanji-meaning-advanced-feedback" class="feedback-box hidden" aria-live="polite">
+        <div id="kanji-meaning-advanced-feedback-icon" class="feedback-icon"></div>
+        <div id="kanji-meaning-advanced-feedback-text" class="feedback-text"></div>
+      </div>
+
+      <!-- 次の問題ボタン -->
+      <div id="kanji-meaning-advanced-next-area" class="hidden">
+        <button id="kanji-meaning-advanced-next-button" class="btn-next" type="button">
+          つぎの もんだい へ ▶
+        </button>
+      </div>
+
+      <footer class="screen-footer">
+        <p>🌸 きょうも がんばりましょう 🌸</p>
+      </footer>
+    </div>
+
+    <!-- ========================================
+         中断確認ダイアログ
+         ======================================== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-box">
+        <p class="modal-text">
+          ⚠️ ほんとうに やめますか？<br>
+          いまの もんだいは リセット されます
+        </p>
+        <div class="modal-buttons">
+          <button id="modal-cancel" class="btn-modal btn-modal-cancel" type="button">つづける</button>
+          <button id="modal-confirm" class="btn-modal btn-modal-confirm" type="button">やめる</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 効果音音声ファイル -->
+  <audio id="sound-correct" src="sounds/correct.mp3" preload="auto"></audio>
+  <audio id="sound-wrong" src="sounds/wrong.mp3" preload="auto"></audio>
+  <audio id="sound-result" src="sounds/result.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
