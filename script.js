@@ -802,20 +802,23 @@ function handleCalcAnswer(selected, btn) {
 
     answerBtnsContainer.querySelectorAll('.btn-answer').forEach(function (b) { b.disabled = true; });
 
-    handleCorrectAction(calcFeedback, calcFeedbackIcon, calcFeedbackText);
-
-    currentQuestion++;
-    updateProgressSteps(calcProgressSteps, currentQuestion);
-
-    if (currentQuestion >= TOTAL_QUESTIONS) {
-      setTimeout(function () { showResult(); }, 1500);
-    } else {
-      setTimeout(function () { calcNextArea.classList.remove('hidden'); }, 1500);
-    }
-  } else {
     btn.classList.add('highlight-wrong');
-    btn.disabled = true;
+    answerBtnsContainer.querySelectorAll('.btn-answer').forEach(function (b) { b.disabled = true; });
+    answerBtnsContainer.querySelectorAll('.btn-answer').forEach(function (b) {
+      if (parseInt(b.textContent, 10) === calcCorrectAnswer) b.classList.add('highlight-correct');
+    });
+
     handleIncorrectAction(calcFeedback, calcFeedbackIcon, calcFeedbackText);
+  }
+
+  // 共通遷移ロジック (正解/不正解に関わらず次に進む)
+  currentQuestion++;
+  updateProgressSteps(calcProgressSteps, currentQuestion);
+
+  if (currentQuestion >= TOTAL_QUESTIONS) {
+    setTimeout(function () { showResult(); }, 1500);
+  } else {
+    setTimeout(function () { calcNextArea.classList.remove('hidden'); }, 1500);
   }
 }
 
@@ -1394,7 +1397,6 @@ function handleStroopChoice(selected, answer, btn) {
         b.classList.add('highlight-correct');
       }
     });
-
     handleIncorrectAction(stroopFeedback, stroopFeedbackIcon, stroopFeedbackText);
   }
 
